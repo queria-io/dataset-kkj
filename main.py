@@ -9,6 +9,7 @@ import logging
 from dbt.cli.main import dbtRunner
 
 from pipelines.kkj import download_kkj
+from pipelines.rename_published import rename_published
 
 # dbt を読み込むとルートロガーが先に設定されるので、force で上書きする
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -24,6 +25,9 @@ def dbt_build():
 
 
 def main():
+    # 公開中のバージョンの旧い列名を付け替える。初回の公開の後に消す
+    rename_published()
+
     logger.info("1/2: kkj (入札公告)")
     download_kkj()
 

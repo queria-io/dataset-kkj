@@ -110,7 +110,7 @@ def published_cursor() -> date | None:
     con.execute(f"ATTACH 'ducklake:{working.replace(chr(39), chr(39) * 2)}' AS previous (READ_ONLY, META_TYPE 'sqlite')")
     try:
         return con.sql(
-            "select max(cft_issue_date) from previous.tender.notices where cft_issue_date <= fetched_at::date"
+            "select max(cft_issue_date) from previous.tender.notices where cft_issue_date <= retrieved_at::date"
         ).fetchone()[0]
     except duckdb.CatalogException as error:
         logger.info("  公開中の表が無い: %s", error)

@@ -29,7 +29,7 @@ ORDER BY cft_issue_date DESC;
 公告文に「測量」を含む工事を、都道府県ごとに数える:
 
 ```sql
-SELECT prefecture_name, count(*) AS notices
+SELECT prefecture, count(*) AS notices
 FROM kkj.tender.notices
 WHERE description LIKE '%測量%'
 GROUP BY ALL

@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 入札公告
-description: |-
-  官公需情報ポータルサイトに載った入札公告です。1 行が 1 公告で、公告日の順に並びます。
+title:
+  ja: 入札公告
+  en: Bid notices
+description:
+  ja: |-
+    官公需情報ポータルサイトに掲載された入札公告です。1 行が 1 公告で、公告日の順に並んでいます。
 
-  - ポータルが各機関のサイトから集めたものなので、すべての機関・公告を網羅しているわけではありません
-  - カテゴリー・公示種別・入札日・開札日などは、多くの公告で NULL です（原典に無い）
-  - 公告文（description）は原典の PDF や HTML から抜き出した文字です。画像の公告では空のことがあります
+    - ポータルが各機関のサイトから集めた公告なので、すべての機関・公告を収録しているわけではありません
+    - カテゴリー・公示種別・入札日・開札日などは、原典に記載が無いため、多くの公告で NULL です
+    - 公告文（description）は、原典の PDF や HTML から抜き出した文字です。画像の公告では空になることがあります
+  en: |-
+    Bid notices published on the Government Procurement Information Portal. Each row is one notice, sorted by issue date.
+
+    - The portal collects notices from the websites of each agency, so the table does not cover every agency or notice.
+    - Category, procedure type, bid date, bid opening date, and similar fields are NULL for many notices because the source does not state them.
+    - The notice text (description) is text extracted from the original PDF or HTML. It can be empty for notices published as images.
 primary_key: [notice_key]
 sources: [kkj-s]
 columns:
@@ -21,16 +30,16 @@ columns:
     title: 都道府県コード
     description: 2 桁。国の機関などで NULL のことがあります
     entity: prefecture
-  - name: prefecture_name
+  - name: prefecture
     title: 都道府県名
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     description: 6 桁。市区町村の公告で入っています
   - name: city_code
     title: 市区町村コード
-    description: lg_code の先頭 5 桁
+    description: local_government_code の先頭 5 桁
     entity: city
-  - name: city_name
+  - name: city_and_county
     title: 市区町村名
   - name: category
     title: カテゴリー
@@ -74,6 +83,6 @@ columns:
   - name: crawled_at
     title: ポータルの取得日時
     description: 官公需情報ポータルサイトが公告を取得した日時
-  - name: fetched_at
+  - name: retrieved_at
     title: 取得日時
     description: Queria が API から取得した日時
