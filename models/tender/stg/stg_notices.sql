@@ -5,10 +5,10 @@ select
     ProjectName as project_name,
     OrganizationName as organization_name,
     nullif(lpad(LgCode, 2, '0'), '00') as prefecture_code,
-    PrefectureName as prefecture_name,
-    CityCode as lg_code,
+    PrefectureName as prefecture,
+    CityCode as local_government_code,
     left(CityCode, 5) as city_code,
-    CityName as city_name,
+    CityName as city_and_county,
     Category as category,
     ProcedureType as procedure_type,
     string_split(nullif(trim(Certification), ''), ' ') as certifications,
@@ -24,7 +24,7 @@ select
     try_cast(FileSize as bigint) as file_size,
     Attachments as attachments,
     cast(Date as timestamptz) as crawled_at,
-    cast(fetched_at as timestamptz) as fetched_at,
+    cast(fetched_at as timestamptz) as retrieved_at,
     CftIssueDate as cft_issue_datetime,
     cast(regexp_extract(filename, '(\d{4}-\d{2}-\d{2})\.ndjson\.gz$', 1) as date) as file_date
 from {{ ref('raw_notices') }}

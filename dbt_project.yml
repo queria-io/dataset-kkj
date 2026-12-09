@@ -10,6 +10,9 @@ seed-paths: ["seeds"]
 macro-paths: ["macros", "shared/macros"]
 snapshot-paths: ["snapshots"]
 
+vars:
+  public_names: true
+
 clean-targets:
   - "target"
   - "dbt_packages"
