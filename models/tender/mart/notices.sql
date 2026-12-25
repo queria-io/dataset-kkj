@@ -6,7 +6,11 @@
 with notices as (
     select *
     from {{ ref('stg_notices') }}
-    -- 同じ公告が隣の日のファイルにも出たときは 1 行にする
+    {% if is_incremental() %}
+    -- 前回のビルドの後に取り直した公告日の行だけを読む
+    where retrieved_at > (select max(retrieved_at) from {{ this }})
+    {% endif %}
+    -- 同じ公告が隣の日にも出たときは 1 行にする
     qualify row_number() over (partition by notice_key order by cft_issue_datetime desc) = 1
 )
 
