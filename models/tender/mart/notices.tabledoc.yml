@@ -19,70 +19,150 @@ primary_key: [notice_key]
 sources: [kkj-s]
 columns:
   - name: notice_key
-    title: 公告キー
-    description: 官公需情報ポータルサイトが公告ごとに付けたキー
+    title:
+      ja: 公告キー
+      en: Public notice key
+    description:
+      ja: 官公需情報ポータルサイトが公告ごとに付けたキー
+      en: Key assigned to each notice by the Public Procurement Information Portal Site
   - name: project_name
-    title: 件名
+    title:
+      ja: 件名
+      en: Subject
   - name: organization_name
-    title: 発注機関
-    description: 原典の組織名のまま（国土交通省、千葉県千葉市 など）
+    title:
+      ja: 発注機関
+      en: Ordering organization
+    description:
+      ja: 原典の組織名のまま（国土交通省、千葉県千葉市 など）
+      en: Organization name as in the source ("国土交通省" (Ministry of Land, Infrastructure, Transport and Tourism), "千葉県千葉市" (Chiba City, Chiba Prefecture), etc.)
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2 桁。国の機関などで NULL のことがあります
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2 桁。国の機関などで NULL のことがあります
+      en: 2 digits. May be NULL for national government organs and the like
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁。市区町村の公告で入っています
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁。市区町村の公告で入っています
+      en: 6 digits. Filled by the municipality's public notice
   - name: city_code
-    title: 市区町村コード
-    description: local_government_code の先頭 5 桁
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: local_government_code の先頭 5 桁
+      en: First 5 digits of local_government_code
     entity: city
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: category
-    title: カテゴリー
-    description: 物品・工事・役務。原典の文字のまま
+    title:
+      ja: カテゴリー
+      en: Category
+    description:
+      ja: 物品・工事・役務。原典の文字のまま
+      en: '"物品" (goods), "工事" (construction), "役務" (services). Text as in the source'
     dimension: categorical
   - name: procedure_type
-    title: 公示種別
-    description: 一般競争入札 など。原典の文字のまま
+    title:
+      ja: 公示種別
+      en: Public notice type
+    description:
+      ja: 一般競争入札 など。原典の文字のまま
+      en: General competitive bidding, etc. Text as in the original source
     dimension: categorical
   - name: certifications
-    title: 入札参加資格の等級
-    description: A・B・C・D の配列
+    title:
+      ja: 入札参加資格の等級
+      en: Bidding qualification grade
+    description:
+      ja: A・B・C・D の配列
+      en: Array of A, B, C, D
   - name: location
-    title: 履行場所
+    title:
+      ja: 履行場所
+      en: Place of performance
   - name: item_code
-    title: 品目分類番号
+    title:
+      ja: 品目分類番号
+      en: Item classification number
   - name: cft_issue_date
-    title: 公告日
-    description: 原典に公告日が無いときは、ポータルが公告を取得した日
+    title:
+      ja: 公告日
+      en: Public notice date
+    description:
+      ja: 原典に公告日が無いときは、ポータルが公告を取得した日
+      en: When the source has no public notice date, the date on which the portal obtained the notice
   - name: tender_submission_date
-    title: 入札開始日
+    title:
+      ja: 入札開始日
+      en: Bidding start date
   - name: opening_tenders_date
-    title: 開札日
+    title:
+      ja: 開札日
+      en: Bid opening date
   - name: period_end_date
-    title: 納入期限日
+    title:
+      ja: 納入期限日
+      en: Payment due date
   - name: description
-    title: 公告文
-    description: 公告の全文。公告以外の文が混ざることがあります
+    title:
+      ja: 公告文
+      en: Public notice text
+    description:
+      ja: 公告の全文。公告以外の文が混ざることがあります
+      en: Full text of the public notice. Text other than the notice may be mixed in
   - name: document_url
-    title: 公告の URL
-    description: 発注機関のサイトにあった公告の URL。今もあるとは限りません
+    title:
+      ja: 公告の URL
+      en: Public notice URL
+    description:
+      ja: 発注機関のサイトにあった公告の URL。今もあるとは限りません
+      en: URL of the public notice on the ordering organization's site. Not necessarily still available
   - name: file_type
-    title: 公告のファイル種別
-    description: pdf か html
+    title:
+      ja: 公告のファイル種別
+      en: Public notice file type
+    description:
+      ja: pdf か html
+      en: pdf or html
   - name: file_size
-    title: 公告のファイルサイズ
-    description: バイト
+    title:
+      ja: 公告のファイルサイズ
+      en: Public notice file size
+    description:
+      ja: バイト
+      en: Bytes
   - name: attachments
-    title: 添付ファイル
-    description: name（リンクの文字）と uri の配列
+    title:
+      ja: 添付ファイル
+      en: Attached files
+    description:
+      ja: name（リンクの文字）と uri の配列
+      en: Array of name (link text) and uri
   - name: crawled_at
-    title: ポータルの取得日時
-    description: 官公需情報ポータルサイトが公告を取得した日時
+    title:
+      ja: ポータルの取得日時
+      en: Portal retrieval date and time
+    description:
+      ja: 官公需情報ポータルサイトが公告を取得した日時
+      en: Date and time the Public Procurement Information Portal Site retrieved the notice
   - name: retrieved_at
-    title: 取得日時
-    description: Queria が API から取得した日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time
+    description:
+      ja: Queria が API から取得した日時
+      en: Date and time Queria retrieved it from the API
