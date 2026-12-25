@@ -20,7 +20,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: kkj
-      # 過去分は 1 回に 180 日分（2 秒おきに 200 回ほど）を取る
+      # 80 分（KKJ_MAX_MINUTES）を超えたら、残りの公告日を次の回に回す
       timeout_minutes: 120
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
