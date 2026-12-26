@@ -27,3 +27,16 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+      mart:
+        # 公告文と添付は 1 件が数十 MB になる。既定の行グループ（122,880 行）では、書き込みの
+        # ときに 1 グループ分の行がメモリに載って足りなくなるので、小さくする。
+        # PR のビルド確認（FDL_WORKING が無い）は DuckDB のファイルに書くので設定しない
+        +pre-hook:
+          - sql: "{{ \"CALL kkj.set_option('parquet_row_group_size', 2048, schema => 'tender')\" if env_var('FDL_WORKING', '') else 'SELECT 1' }}"
+            transaction: false
+          # 並列に読むと、スレッドの数だけ公告文がメモリに載る
+          - sql: "SET threads = 1"
+            transaction: false
+        +post-hook:
+          - sql: "RESET threads"
+            transaction: false
