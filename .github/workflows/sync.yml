@@ -21,6 +21,6 @@ jobs:
     with:
       dataset_name: kkj
       # 80 分（KKJ_MAX_MINUTES）を超えたら、残りの公告日を次の回に回す
-      timeout_minutes: 120
+      timeout_minutes: 180
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
