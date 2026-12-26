@@ -55,4 +55,6 @@ spatial_coverage:
 update_frequency: daily
 schemas:
   - name: tender
-    title: 入札公告
+    title:
+      ja: 入札公告
+      en: Tender notices
