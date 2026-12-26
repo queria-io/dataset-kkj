@@ -38,7 +38,7 @@ TABLE = "kkj._source.notices"
 FIRST_DAY = date(2021, 1, 1)
 REFETCH_DAYS = 30
 AHEAD_DAYS = 90
-# Sync の timeout_minutes (120) から dbt build と fdl commit・push の時間を引いた残り
+# Sync の timeout_minutes (180) から dbt build と fdl commit・push の時間を引いた残り
 MAX_MINUTES = int(os.environ.get("KKJ_MAX_MINUTES", "80"))
 REFRESH = os.environ.get("KKJ_REFRESH") == "1"
 PAGE_LIMIT = 1000
