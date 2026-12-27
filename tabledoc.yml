@@ -18,16 +18,28 @@ description:
     Source: Retrieved and processed by Queria using the search API of the Government Procurement Information Portal (https://www.kkj.go.jp/s/). The rights to the notices belong to each procuring agency.
 image: cover.png
 topics:
-  - 入札
-  - 入札公告
-  - 官公需
-  - 公共調達
-  - 一般競争入札
-  - 工事
-  - 物品
-  - 役務
-  - 自治体
-  - 中小企業庁
+  ja:
+    - 入札
+    - 入札公告
+    - 官公需
+    - 公共調達
+    - 一般競争入札
+    - 工事
+    - 物品
+    - 役務
+    - 自治体
+    - 中小企業庁
+  en:
+    - bidding
+    - tender notices
+    - public sector demand
+    - public procurement
+    - open competitive bidding
+    - construction works
+    - goods
+    - services
+    - local governments
+    - Small and Medium Enterprise Agency
 language: ja
 # ポータルの利用規約はライセンスを定めていないので、登録簿に無い other として条件を書く
 licenses:
