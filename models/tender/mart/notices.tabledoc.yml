@@ -55,6 +55,7 @@ columns:
     description:
       ja: 6 桁。市区町村の公告で入っています
       en: 6 digits. Filled by the municipality's public notice
+    entity: jp.city
   - name: city_code
     title:
       ja: 市区町村コード
